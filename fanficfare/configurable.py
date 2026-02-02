@@ -42,6 +42,7 @@ from . import exceptions
 from . import fetchers
 from .fetchers import fetcher_nsapa_proxy
 from .fetchers import fetcher_flaresolverr_proxy
+from .fetchers import fetcher_archiveorg_proxy
 
 ## has to be up here for brotli-dict to load correctly.
 from .browsercache import BrowserCache
@@ -1019,6 +1020,9 @@ class Configuration(ConfigParser):
             elif self.getConfig('use_nsapa_proxy',False):
                 logger.debug("use_nsapa_proxy:%s"%self.getConfig('use_nsapa_proxy'))
                 fetchcls = fetcher_nsapa_proxy.NSAPA_ProxyFetcher
+            elif self.getConfig('use_archiveorg_proxy',False):
+                logger.debug("use_archiveorg_proxy:%s"%self.getConfig('use_archiveorg_proxy'))
+                fetchcls = fetcher_archiveorg_proxy.ArchiveOrgProxyFetcher
             elif self.getConfig('use_cloudscraper',False):
                 logger.debug("use_cloudscraper:%s"%self.getConfig('use_cloudscraper'))
                 fetchcls = fetchers.CloudScraperFetcher
